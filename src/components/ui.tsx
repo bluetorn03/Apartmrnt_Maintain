@@ -1,5 +1,6 @@
 import React from 'react';
 import { Pressable, StyleSheet, Text, View, type ViewStyle, type StyleProp } from 'react-native';
+import type { ColorValue } from 'react-native';
 
 import { radius, spacing, type ThemeTokens } from '../theme';
 
@@ -41,7 +42,19 @@ export function Card({
 
 type StatusKind = 'success' | 'warning' | 'error' | 'info' | 'neutral';
 
-const statusTokens: Record<StatusKind, { fg: keyof ThemeTokens; bg: keyof ThemeTokens }> = {
+type ChipColorKey =
+  | 'success'
+  | 'successContainer'
+  | 'warning'
+  | 'warningContainer'
+  | 'error'
+  | 'errorContainer'
+  | 'primary'
+  | 'primaryContainer'
+  | 'textSecondary'
+  | 'surfaceAlt';
+
+const statusTokens: Record<StatusKind, { fg: ChipColorKey; bg: ChipColorKey }> = {
   success: { fg: 'success', bg: 'successContainer' },
   warning: { fg: 'warning', bg: 'warningContainer' },
   error: { fg: 'error', bg: 'errorContainer' },

@@ -44,8 +44,6 @@
     },
     "plugins": [
       "expo-image-picker",
-      "expo-file-system",
-      "expo-clipboard",
       "expo-document-picker"
     ],
     "extra": {
